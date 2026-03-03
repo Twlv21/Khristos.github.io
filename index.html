@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" data-app="cybersec-portfolio" data-page="cybersec" data-version="v2.1">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://khristos.github.io https://api.rss2json.com;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cybersec Portfolio">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b0f14">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
+    <meta name="color-scheme" content="dark light">
+
+    <title>Favour Iloba — Cybersecurity Portfolio | Incident-driven Scrollytelling</title>
+    <meta name="description"
+        content="Explore Favour Iloba's cybersecurity portfolio: a single-page scrollytelling site narrating a cyber incident from reconnaissance to lessons learned. Evidence-based skills in threat detection, forensics, and response. Printable CV included.">
+    <meta name="keywords"
+        content="cybersecurity portfolio, incident response, threat detection, digital forensics, SOC analyst, Nmap, Wireshark, Autopsy, NIST, MITRE ATT&CK, Favour Iloba, D3.js, scrollytelling">
+    <meta name="author" content="Favour Iloba">
+    <link rel="canonical" href="https://khristos.github.io/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Favour Iloba — Cybersecurity Portfolio">
+    <meta property="og:description"
+        content="One page. One CSS. One JS. A full security lifecycle with mapped skills, artifacts, and credentials in an incident-driven narrative.">
+    <meta property="og:url" content="https://khristos.github.io/">
+    <meta property="og:image" content="https://khristos.github.io/assets/gif/logo.gif">
+    <meta property="og:image:alt" content="Cybersecurity Portfolio Cover">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="KHRisTOS Cybersecurity Portfolio">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Favour Iloba — Cybersecurity Portfolio">
+    <meta name="twitter:description"
+        content="Incident-driven scrollytelling from recon to lessons learned. Evidence-first cybersecurity.">
+    <meta name="twitter:image" content="https://khristos.github.io/assets/gif/logo.gif">
+
+    <link rel="icon" type="image/gif" href="/assets/gif/logo.gif">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="dns-prefetch" href="//unpkg.com">
+
+    <script>
+        window.d3Loaded = false;
+        window.scrollamaLoaded = false;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7" onerror="window.d3Loaded=false"
+        onload="window.d3Loaded=true"></script>
+    <script src="https://unpkg.com/scrollama" onerror="window.scrollamaLoaded=false"
+        onload="window.scrollamaLoaded=true"></script>
+
+    <link rel="preload" as="style" href="/assets/styles/main.css">
+    <link rel="preload" as="script" href="/assets/scripts/main.js">
+    <link rel="preload" as="fetch" href="/assets/json/cybersec.json" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/styles/main.css">
+    <link rel="stylesheet" href="/assets/styles/wtl.css">
+    <link rel="alternate" type="application/pdf" href="/assets/FAVOUR-ILOBA-RESUME.pdf" title="Resume PDF">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Favour Iloba",
+        "jobTitle": "Cybersecurity Analyst",
+        "url": "https://khristos.github.io/",
+        "sameAs": [
+            "https://github.com/khristos",
+            "https://www.linkedin.com/in/favour-iloba"
+        ],
+        "knowsAbout": [
+            "Cybersecurity","Incident Response","Threat Detection",
+            "Digital Forensics","Network Defense","Vulnerability Scanning",
+            "NIST Framework","MITRE ATT&CK"
+        ]
+    }
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" role="banner">
+        <div class="site-header__inner">
+            <a class="site-header__brand" href="#hero" aria-label="Home">
+                <img src="/assets/gif/logo.gif" alt="KHRisTOS Logo" class="site-header__logo" width="40" height="40" />
+                <span class="site-header__name">KHRisTOS</span>
+            </a>
+            <div class="site-header__controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">
+                    <img src="/assets/gif/theme.gif" alt="Theme toggle" class="theme-toggle__icon" width="24"
+                        height="24" />
+                </button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                    aria-controls="nav-dropdown">
+                    <span class="nav-toggle__bar"></span>
+                    <span class="nav-toggle__bar"></span>
+                    <span class="nav-toggle__bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <aside class="nav-dropdown" id="nav-dropdown" aria-label="Main navigation" aria-hidden="true">
+        <div class="nav-dropdown__brand">
+            <img src="/assets/gif/logo.gif" alt="KHRisTOS Logo" width="32" height="32" />
+            <span>Menu</span>
+        </div>
+        <nav class="nav-dropdown__inner" role="navigation">
+            <ul class="nav-dropdown__list">
+                <li class="nav-dropdown__item"><a href="#skills-graph" class="nav-dropdown__link">Core Skills</a></li>
+                <li class="nav-dropdown__item"><a href="#recon" class="nav-dropdown__link">Reconnaissance</a></li>
+                <li class="nav-dropdown__item"><a href="#exploit" class="nav-dropdown__link">Exploit &amp; Access</a>
+                </li>
+                <li class="nav-dropdown__item"><a href="#detect" class="nav-dropdown__link">Detection</a></li>
+                <li class="nav-dropdown__item"><a href="#respond" class="nav-dropdown__link">Response</a></li>
+                <li class="nav-dropdown__item"><a href="#forensics" class="nav-dropdown__link">Forensics</a></li>
+                <li class="nav-dropdown__item"><a href="#lessons" class="nav-dropdown__link">Lessons Learned</a></li>
+                <li class="nav-dropdown__item"><a href="#blog" class="nav-dropdown__link">AI/Human Roles</a></li>
+                <li class="nav-dropdown__item"><a href="#credentials" class="nav-dropdown__link">Credentials</a></li>
+                <li class="nav-dropdown__item"><a href="#projects" class="nav-dropdown__link">Projects</a></li>
+                <li class="nav-dropdown__item"><a href="#contact" class="nav-dropdown__link">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <section id="hero" class="hero" role="banner" aria-label="Portfolio hero">
+        <div class="hero__inner">
+            <canvas id="matrix-bg" class="matrix-bg"></canvas>
+            <div class="utility-bar">
+                <span id="current-time">12:00:00 EST</span> |
+                <span id="system-uptime">Uptime: 00:00:00</span>
+            </div>
+            <img src="assets/images/khristos.jpg" alt="Favour Iloba - Cybersecurity Analyst" class="profile-avatar"
+                width="150" height="150" loading="lazy" />
+            <h1 class="hero__title wtl" data-wtl-key="hero" aria-live="polite">Threat driven. Evidence first.</h1>
+            <div class="hero__actions" role="group" aria-label="Primary actions">
+                <a class="btn btn-primary" href="/assets/FAVOUR-ILOBA-RESUME.pdf" download><img
+                        src="assets/gif/logo.gif" alt="" width="18" height="18" class="btn__icon" />Download Resume</a>
+                <a class="btn btn-ghost" href="#contact"><img src="assets/gif/logo.gif" alt="" width="18" height="18"
+                        class="btn__icon" />Contact</a>
+            </div>
+        </div>
+        <nav class="stage-nav" aria-label="Incident stages">
+            <ul>
+                <li><a href="#skills-graph">Skills</a></li>
+                <li><a href="#recon">Recon</a></li>
+                <li><a href="#exploit">Exploit</a></li>
+                <li><a href="#detect">Detect</a></li>
+                <li><a href="#respond">Respond</a></li>
+                <li><a href="#forensics">Forensics</a></li>
+                <li><a href="#lessons">Lessons</a></li>
+                <li><a href="#blog">AI Roles</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <main id="main" class="main" role="main">
+        <section class="stage" id="skills-graph" data-stage="skills-graph" aria-labelledby="skills-graph-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="skills">
+                    <h2 class="panel__title">Skills Network</h2>
+                    <svg id="skill-network" aria-label="Dynamic skills network visualization"></svg>
+                </div>
+            </div>
+            <div class="stage__flow" id="graph-steps">
+                <article class="step story" data-step="0">
+                    <h2 id="skills-graph-title" class="story__lead">The Core Skillset</h2>
+                    <p>Every successful cyber defense starts with a <strong>strong foundation</strong>. This graph
+                        represents the network of my core competencies, from blue team defense to red team offense.</p>
+                    <img src="/assets/images/secdevop.jpg"
+                        alt="Security Development Operations - Modern infrastructure security integrating development and operations"
+                        loading="lazy" />
+                </article>
+                <article class="step story" data-step="1">
+                    <h2 class="story__lead">Offensive Security: Learning the Attack Path</h2>
+                    <p>I focus on <strong>vulnerability identification</strong>, testing, and simulating real-world
+                        threats. Understanding tools like <strong>Nmap</strong> and <strong>Burp Suite</strong> is
+                        critical to hardening defenses.</p>
+                    <img src="/assets/images/offensive.jpg"
+                        alt="Offensive security - Vulnerability identification and penetration testing"
+                        loading="lazy" />
+                    <p class="key-points">Trigger: Highlight Red Team Skills.</p>
+                </article>
+                <article class="step story" data-step="2">
+                    <h2 class="story__lead">Defensive Security: Detection and Triage</h2>
+                    <p>My work in <strong>Incident Response</strong> requires robust monitoring and analysis. I leverage
+                        SIEM platforms and forensic techniques to track and contain threats effectively.</p>
+                    <img src="/assets/images/defensive.avif"
+                        alt="Defensive security - Incident response and threat monitoring" loading="lazy" />
+                    <p class="key-points">Trigger: Highlight Blue Team Skills.</p>
+                </article>
+                <article class="step story" data-step="3">
+                    <h2 class="story__lead">Modern Infrastructure Security (SecDevOps)</h2>
+                    <p>Security is integrated, not bolted on. I secure modern <strong>cloud environments</strong>
+                        (AWS/Azure) and automate compliance using <strong>Infrastructure as Code (IaC)</strong>
+                        principles like Terraform.</p>
+                    <img src="/assets/images/vulnerability.jpg"
+                        alt="Vulnerability management - Cloud security and infrastructure as code" loading="lazy" />
+                </article>
+                <article class="step story" data-step="4">
+                    <h2 class="story__lead">A Holistic View: Interconnected Expertise</h2>
+                    <p>My true value lies in the <strong>overlap</strong> of these domains. A breach is rarely isolated;
+                        expertise in one area strengthens performance in all others. This holistic view prepares me for
+                        the incident you are about to see.</p>
+                    <p class="key-points">Trigger: Show full, emphasized network.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="recon" data-stage="recon" aria-labelledby="recon-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="recon">
+                    <h2 class="panel__title wtl" data-wtl-key="recon">Recon</h2>
+                    <div class="intel-cards" id="intel-cards" aria-live="polite" aria-busy="false"></div>
+                    <div class="tool-badges" id="recon-tools"></div>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="recon-title" class="visually-hidden">Recon narrative</h2>
+                <article class="story" data-story="recon">
+                    <p class="story__lead">External footprint mapped. Hosts identified. Services fingerprinted. Findings
+                        routed to the exploit queue.</p>
+                    <img src="/assets/images/recon.jpg" alt="Reconnaissance - Network scanning and footprint analysis"
+                        loading="lazy" />
+                    <ul class="key-points" id="recon-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="exploit" data-stage="exploit" aria-labelledby="exploit-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="exploit">
+                    <h2 class="panel__title wtl" data-wtl-key="exploit">Exploit and Access</h2>
+                    <div class="attack-chain" id="attack-chain" role="img" aria-label="Attack chain diagram"></div>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="exploit-title" class="visually-hidden">Exploit narrative</h2>
+                <article class="story" data-story="exploit">
+                    <p class="story__lead">Misconfig leveraged, foothold established, privilege escalated. Controls
+                        tagged against ATT&amp;CK.</p>
+                    <img src="/assets/images/exploit.jpg"
+                        alt="Exploitation - Vulnerability exploitation and privilege escalation" loading="lazy" />
+                    <ul class="key-points" id="exploit-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="detect" data-stage="detect" aria-labelledby="detect-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="detect">
+                    <h2 class="panel__title wtl" data-wtl-key="detect">Detection</h2>
+                    <div class="soc-console" id="soc-console" role="region" aria-label="SOC console">
+                        <div class="console__filters" role="tablist" aria-label="Log filters">
+                            <button role="tab" aria-selected="true" data-filter="all">All</button>
+                            <button role="tab" aria-selected="false" data-filter="phishing">Phishing</button>
+                            <button role="tab" aria-selected="false" data-filter="lateral">Lateral</button>
+                            <button role="tab" aria-selected="false" data-filter="exfil">Exfil</button>
+                        </div>
+                        <div class="console__feed" id="console-feed" aria-live="polite"></div>
+                        <div class="console__actions">
+                            <button id="copy-iocs" class="btn btn-compact" title="Copy sample IOCs">Copy IOCs</button>
+                        </div>
+                    </div>
+                    <div class="packet-view" id="packet-view" role="region" aria-label="Packet microscope"></div>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="detect-title" class="visually-hidden">Detection narrative</h2>
+                <article class="story" data-story="detect">
+                    <p class="story__lead">Signals triaged in the console. Alerts tuned to reduce noise and surface the
+                        spike.</p>
+                    <img src="/assets/images/detect.jpg"
+                        alt="Exploitation - Vulnerability exploitation and privilege escalation" loading="lazy" />
+                    <p class="paragraph">
+                        The console lit up at 10:45—a phishing attempt spoofing internal HR. Within minutes, Wireshark
+                        flagged anomalous
+                        outbound traffic to an uncategorized external IP. I filtered through the noise, isolating the
+                        true signal from a
+                        dozen automated alerts. By 11:15, the full picture emerged: a credential theft attempt with
+                        lateral movement toward
+                        the finance database. Every packet told a story, and every anomaly mapped to an adversary's
+                        playbook.
+                    </p>
+                    <p class="paragraph">
+                        <strong>Key Detection Metrics:</strong> 12 alerts triaged → 3 true positives identified<br>
+                        <strong>Time to Detection (TTD):</strong> 32 minutes from initial beacon<br>
+                        <strong>Tools Applied:</strong> Wireshark PCAP analysis, SIEM alert correlation, IOC enrichment
+                    </p>
+                    <ul class="key-points" id="detect-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="respond" data-stage="respond" aria-labelledby="respond-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="respond">
+                    <h2 class="panel__title wtl" data-wtl-key="respond">Response and Containment</h2>
+                    <ol class="timeline" id="response-timeline" aria-label="Incident response timeline"></ol>
+                    <button class="btn btn-soft" id="open-playbook" aria-haspopup="dialog"
+                        aria-controls="playbook-drawer">Playbook</button>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="respond-title" class="visually-hidden">Response narrative</h2>
+                <article class="story" data-story="respond">
+                    <p class="story__lead">Host isolated. Credentials rotated. Indicators blocked. Stakeholders briefed
+                        with
+                        clear actions.</p>
+
+                    <div class="custom-response-dashboard">
+                        <div class="dashboard-header">
+                            <h4>🚨 Incident Response Dashboard</h4>
+                            <div class="status-badge status-active" id="response-status-badge">RESPONSE ACTIVE</div>
+                        </div>
+
+                        <div class="response-metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">47m</div>
+                                <div class="metric-label">Time to Contain</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">3/3</div>
+                                <div class="metric-label">Systems Isolated</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">IOCs Blocked</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Data Loss</div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-visual">
+                            <div class="timeline-step active">
+                                <div class="step-time">10:45</div>
+                                <div class="step-desc">Phishing alert detected</div>
+                            </div>
+                            <div class="timeline-step active">
+                                <div class="step-time">11:15</div>
+                                <div class="step-desc">Host isolation initiated</div>
+                            </div>
+                            <div class="timeline-step active" data-containment-step="true">
+                                <div class="step-time">11:32</div>
+                                <div class="step-desc">Containment verified</div>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-time">12:00</div>
+                                <div class="step-desc">Forensics complete</div>
+                            </div>
+                        </div>
+
+                        <div class="response-actions">
+                            <h5>Response Actions Executed:</h5>
+                            <ul>
+                                <li>✅ Network segmentation applied to affected segment</li>
+                                <li>✅ Credentials rotated for 7 compromised accounts</li>
+                                <li>✅ 12 IOCs added to firewall/IDS blocklists</li>
+                                <li>✅ Stakeholder briefing delivered within SLA</li>
+                                <li>🔄 Forensic imaging preserving chain of custody</li>
+                            </ul>
+                        </div>
+
+                        <div class="framework-reference">
+                            <strong>Framework:</strong> NIST SP 800-61 Rev. 2 |
+                            <strong>SLA Compliance:</strong> 99.9% |
+                            <strong>MITRE ATT&CK:</strong> T1485, T1110
+                        </div>
+                    </div>
+
+                    <div class="response-metrics-summary">
+                        <p><strong>Key Response Metrics:</strong></p>
+                        <ul>
+                            <li><strong>MTTD (Mean Time to Detect):</strong> 32 minutes from initial beacon</li>
+                            <li><strong>MTTC (Mean Time to Contain):</strong> 47 minutes from detection</li>
+                            <li><strong>Containment Efficacy:</strong> 100% of affected systems isolated</li>
+                            <li><strong>Communication Latency:</strong> Stakeholders briefed within 15 minutes of
+                                containment
+                            </li>
+                            <li><strong>False Positive Rate:</strong> 0% (all escalated alerts were true positives)</li>
+                        </ul>
+                    </div>
+
+                    <p class="paragraph">
+                        Following NIST SP 800-61 incident handling guidelines, the response prioritized containment to
+                        prevent
+                        lateral movement while preserving forensic evidence. Each action was logged with timestamps for
+                        audit
+                        compliance, and stakeholders received hourly updates aligning business continuity with technical
+                        remediation.
+                    </p>
+
+                    <ul class="key-points" id="respond-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="forensics" data-stage="forensics" aria-labelledby="forensics-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="forensics">
+                    <h2 class="panel__title wtl" data-wtl-key="forensics">Forensics</h2>
+                    <div class="evidence-grid" id="evidence-grid" role="list" aria-label="Evidence gallery"></div>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="forensics-title" class="visually-hidden">Forensics narrative</h2>
+                <article class="story" data-story="forensics">
+                    <p class="story__lead">Disk triage, keyword hits, and carve summary linked to custody notes.
+                        Findings
+                        correlate with network artifacts.</p>
+
+                    <div class="forensics-timeline">
+                        <h4>🔍 Forensic Investigation Timeline</h4>
+                        <div class="timeline-steps">
+                            <div class="step">
+                                <div class="step-icon">📱</div>
+                                <div class="step-content">
+                                    <strong>Evidence Acquisition (11:45)</strong>
+                                    <p>Disk imaging using write blockers, preserving chain of custody. MD5: 4a3b2c1d...
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-icon">🔎</div>
+                                <div class="step-content">
+                                    <strong>Memory Analysis (12:15)</strong>
+                                    <p>Volatility framework detected malicious process: `svchost.exe` (PID 2844) with
+                                        anomalous
+                                        network connections.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-icon">📁</div>
+                                <div class="step-content">
+                                    <strong>File Carving (13:30)</strong>
+                                    <p>Recovered 3 deleted files containing C2 configuration and credential dumps from
+                                        `%AppData%\Temp\`.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-icon">🔗</div>
+                                <div class="step-content">
+                                    <strong>Artifact Correlation (14:00)</strong>
+                                    <p>Timeline analysis linked disk artifacts to network IOCs from Wireshark captures
+                                        (192.168.1.100 → C2).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forensics-grid">
+                        <div class="forensics-card">
+                            <h5>🧰 Tools Applied</h5>
+                            <div class="tools-list">
+                                <span class="tool-badge">Autopsy</span>
+                                <span class="tool-badge">Volatility</span>
+                                <span class="tool-badge">FTK Imager</span>
+                                <span class="tool-badge">Bulk Extractor</span>
+                                <span class="tool-badge">Wireshark</span>
+                                <span class="tool-badge">RegRipper</span>
+                            </div>
+                        </div>
+
+                        <div class="forensics-card">
+                            <h5>📊 Key Findings</h5>
+                            <ul>
+                                <li><strong>Initial Access:</strong> Phishing attachment `invoice.pdf.exe`</li>
+                                <li><strong>Persistence:</strong> Registry run key modification</li>
+                                <li><strong>Exfiltration:</strong> Base64 encoded data in HTTP headers</li>
+                                <li><strong>Lateral Movement:</strong> Pass-the-hash technique detected</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="evidence-chain">
+                        <h5>🔗 Evidence Chain of Custody</h5>
+                        <div class="chain-steps">
+                            <div class="chain-step">
+                                <div class="step-number">1</div>
+                                <div class="step-desc">
+                                    <strong>Collection</strong>
+                                    <p>11:45 - Disk imaging with write blocker<br>Witness: Security Team</p>
+                                </div>
+                            </div>
+                            <div class="chain-step">
+                                <div class="step-number">2</div>
+                                <div class="step-desc">
+                                    <strong>Analysis</strong>
+                                    <p>12:15-14:00 - Forensic workstation<br>Hash verification: SHA-256 match</p>
+                                </div>
+                            </div>
+                            <div class="chain-step">
+                                <div class="step-number">3</div>
+                                <div class="step-desc">
+                                    <strong>Documentation</strong>
+                                    <p>14:30 - Evidence report generated<br>References: NIST SP 800-86</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technical-findings">
+                        <h5>🖥️ Technical Analysis</h5>
+                        <pre>
+                            <code># Memory Analysis Output
+                            $ volatility -f memory.dmp pslist
+                            PID     PPID    ImageFileName
+                            2844    672     svchost.exe
+                            3128    2844    cmd.exe
+                            3256    3128    powershell.exe
+        
+                            # Network Connections
+                            $ volatility -f memory.dmp netscan
+                            Local Address          Foreign Address        State
+                            192.168.1.100:443      185.62.58.33:8080     ESTABLISHED
+        
+                            # Registry Persistence
+                            [HKLM\Software\Microsoft\Windows\CurrentVersion\Run]
+                            "UpdateService" = "C:\Windows\Temp\svc.exe"
+                            </code>
+                        </pre>
+
+                        <p class="analysis-note"><strong>Analysis:</strong> The malicious process tree shows privilege
+                            escalation (PID 2844 → 3128) and command execution leading to PowerShell-based data
+                            exfiltration.
+                            Registry modification indicates persistence mechanism.</p>
+                    </div>
+
+                    <img src="/assets/images/forensics.jpg"
+                        alt="Digital forensics - Evidence analysis and chain of custody" loading="lazy" />
+
+                    <p class="paragraph">
+                        Following ACPO principles, the forensic investigation maintained evidentiary integrity while
+                        extracting
+                        actionable intelligence. Timeline analysis revealed the attacker's dwell time (47 minutes),
+                        while file
+                        system examination uncovered the initial vector (spear-phishing attachment). All findings were
+                        cross-referenced with network logs to build a complete attack narrative.
+                    </p>
+
+                    <ul class="key-points" id="forensics-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="stage" id="lessons" data-stage="lessons" aria-labelledby="lessons-title">
+            <div class="stage__sticky" aria-hidden="true">
+                <div class="panel" data-panel="lessons">
+                    <h2 class="panel__title wtl" data-wtl-key="lessons">Lessons Learned</h2>
+                    <div class="heatmap" id="control-heatmap" role="img" aria-label="Control performance heatmap"></div>
+                </div>
+            </div>
+            <div class="stage__flow">
+                <h2 id="lessons-title" class="visually-hidden">Lessons narrative</h2>
+                <article class="story" data-story="lessons">
+                    <p class="story__lead">Controls recalibrated. Detections hardened. Recovery validated. Risk reduced
+                        and measured.</p>
+
+                    <div class="lessons-metric-grid">
+                        <div class="metric-gauge" data-impact="high">
+                            <div class="gauge-value">22m</div>
+                            <div class="gauge-label">New Estimated Dwell Time (MTTD)</div>
+                        </div>
+                        <div class="metric-gauge" data-impact="medium">
+                            <div class="gauge-value">95%</div>
+                            <div class="gauge-label">Detection Coverage on MITRE T1078</div>
+                        </div>
+                        <div class="metric-gauge" data-impact="low">
+                            <div class="gauge-value">10%</div>
+                            <div class="gauge-label">False Positive Rate Reduction</div>
+                        </div>
+                    </div>
+
+                    <h3 class="lessons-heading">Post-Incident Remediation Plan</h3>
+
+                    <table class="remediation-table">
+                        <thead>
+                            <tr>
+                                <th>Finding</th>
+                                <th>Remediation Action</th>
+                                <th>Status</th>
+                                <th>Risk Reduction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Finding">Unpatched OS/Default Creds</td>
+                                <td data-label="Action">Forced MFA & Immediate Patching (KB4521)</td>
+                                <td data-label="Status" class="status-complete">Complete</td>
+                                <td data-label="Risk Reduction">CRITICAL</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Finding">Lateral Movement Path (Pass-the-Hash)</td>
+                                <td data-label="Action">Implemented Network Segmentation (VLAN 10)</td>
+                                <td data-label="Status" class="status-complete">Complete</td>
+                                <td data-label="Risk Reduction">HIGH</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Finding">C2 Traffic Evasion</td>
+                                <td data-label="Action">Deployed Custom Suricata Signatures</td>
+                                <td data-label="Status" class="status-in-progress">In Progress</td>
+                                <td data-label="Risk Reduction">MEDIUM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="lessons-heading">Control Performance Heatmap Key</h3>
+                    <p class="paragraph">The sticky heatmap visualization is based on a scoring system reflecting
+                        control efficacy before (light color) and after (dark color) remediation efforts.</p>
+
+                    <div class="heatmap-key-grid">
+                        <div class="key-item status-fail">
+                            <strong>🔴 Fail/Weakness</strong>
+                            <p>Control was bypassed or non-existent (e.g., initial access).</p>
+                        </div>
+                        <div class="key-item status-moderate">
+                            <strong>🟡 Moderate/Needs Tune</strong>
+                            <p>Control detected the event, but did not prevent or immediately contain it (e.g., slow
+                                SIEM alert).</p>
+                        </div>
+                        <div class="key-item status-strong">
+                            <strong>🟢 Strong/Hardened</strong>
+                            <p>Control was effective and successfully blocked the post-remediation simulated attack.</p>
+                        </div>
+                    </div>
+
+                    <ul class="key-points" id="lessons-points"></ul>
+                </article>
+            </div>
+        </section>
+
+        <hr aria-hidden="true" />
+
+        <section class="section" id="blog" aria-labelledby="blog-title">
+            <div class="section__titlewrap">
+                <h2 id="blog-title" class="section__title">Technical Deep Dives: Human and AI Roles in Security</h2>
+            </div>
+            <p class="section__description">Exploring the evolving synergy between security analysts and automated
+                defense systems. These reports emphasize strategic thinking and augmentation of human analysis.</p>
+            <div class="article-grid" id="article-grid" role="list" aria-label="Technical deep dives and reports"></div>
+            <p class="section__cta">
+                <a class="btn btn-ghost" href="https://github.com/Twlv21" target="_blank" rel="noopener">Explore More
+                    projects GitHub</a>
+            </p>
+            <p class="section__cta">
+                <a class="btn btn-ghost" href="https://technologyreview.com" target="_blank" rel="noopener">Explore More
+                    Blog Bites on MIT</a>
+            </p>
+        </section>
+
+        <hr aria-hidden="true" />
+
+        <section class="section" id="credentials" aria-labelledby="credentials-title">
+            <div class="section__titlewrap">
+                <h2 id="credentials-title" class="section__title">Credentials and Programs</h2>
+            </div>
+            <div class="timeline-strip" id="cred-strip" role="list" aria-label="Credentials timeline"></div>
+        </section>
+
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="section__titlewrap">
+                <h2 id="projects-title" class="section__title">Case Summaries</h2>
+            </div>
+            <div class="case-grid" id="case-grid" role="list" aria-label="Project and simulation summaries"></div>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="section__titlewrap">
+                <h2 id="contact-title" class="section__title">Contact</h2>
+            </div>
+            <address class="contact__grid">
+                <a class="contact__item" href="mailto:favouriloba@gmail.com">favouriloba@gmail.com</a>
+                <a class="contact__item" href="tel:+2349030410360">+234 903 041 0360</a>
+                <a class="contact__item" href="https://www.linkedin.com/in/favour-iloba" target="_blank"
+                    rel="noopener">linkedin.com/in/favour-iloba</a>
+                <a class="contact__item" href="https://github.com/khristos" target="_blank"
+                    rel="noopener">github.com/khristos</a>
+                <a class="contact__item" href="https://medritess.my.canva.site/iloba" target="_blank"
+                    rel="noopener">Portfolio</a>
+                <button id="print-cv" class="btn btn-outline" type="button">Print CV</button>
+            </address>
+            <div class="skills-summary">
+                <h3 class="skills-summary__title">Core Competencies</h3>
+                <p>Network defense, vulnerability scanning with Nmap, packet analysis with Wireshark, incident detection
+                    and response, digital forensics with Autopsy, Linux administration, Python and Bash scripting, SQL
+                    for triage, IAM fundamentals, threat intelligence, and playbook-driven response aligned to NIST and
+                    ATT&amp;CK.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="drawer" id="playbook-drawer" role="dialog" aria-modal="true" aria-labelledby="playbook-title" hidden>
+        <div class="drawer__inner">
+            <header class="drawer__header">
+                <div class="drawer__brand">
+                    <h3 id="playbook-title">Incident Response Playbook</h3>
+                </div>
+                <button class="drawer__close" id="close-playbook" type="button"
+                    aria-label="Close playbook">Close</button>
+            </header>
+            <div class="drawer__content" id="playbook-content"></div>
+        </div>
+        <div class="drawer__backdrop" id="playbook-backdrop" aria-hidden="true"></div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <p class="footer__text">
+            <img src="/assets/gif/logo.gif" alt="KHRisTOS Logo" width="20" height="20" />
+            &copy; 2025 <strong>khristos.github.io</strong> · Built by <strong>The1807</strong>.
+        </p>
+    </footer>
+
+    <noscript>
+        <div class="noscript">JavaScript is disabled. You can still view sections but interactive elements like the SOC
+            console will not animate.</div>
+    </noscript>
+
+    <script src="/assets/scripts/main.js" defer></script>
+    <script src="/assets/scripts/wtl.js" defer></script>
+</body>
+
+</html>
